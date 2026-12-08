@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta | VC Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cadastro-cliente.css">
+</head>
+<body>
+  <main class="login">
+    <!-- Painel limpo apenas com o carrossel automático -->
+    <section class="painel-foto" aria-label="Galeria de trabalhos">
+      <div class="carrossel-track">
+        <img class="slide active" src="images/foto-1.jpg" alt="Trabalho VC Studio 1">
+        <img class="slide" src="images/foto-2.jpg" alt="Trabalho VC Studio 2">
+        <img class="slide" src="images/foto-3.jpg" alt="Trabalho VC Studio 3">
+        <img class="slide" src="images/foto-4.jpg" alt="Trabalho VC Studio 4">
+      </div>
+    </section>
+
+    <section class="painel-form">
+      <div class="barra">
+        <a class="voltar" href="index.html">Voltar</a>
+      </div>
+
+      <!-- data-auth diz ao auth.js que tipo de formulário é: cadastro-cliente -->
+      <form class="form" data-auth="cadastro-cliente">
+        <h1>Crie a sua conta</h1>
+        <p class="sub">Leva menos de um minuto.</p>
+        <div class="campo"><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
+        <div class="duas">
+          <div class="campo"><label for="telefone">Telefone</label><input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" maxlength="11" pattern="\d{10,11}" title="Digite o DDD e o número, só com números" placeholder="(31) 99999-9999" required></div>
+          <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+        </div>
+        <div class="duas">
+          <div class="campo"><label for="senha">Senha</label><div class="senha-wrap"><input type="password" id="senha" name="senha" autocomplete="new-password" minlength="6" required><button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/></svg></button>
+          </div></div>
+          <div class="campo"><label for="confirmar">Confirmar senha</label>
+          <div class="senha-wrap">
+          <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" minlength="6" required>
+          <button type="button" class="olho" data-alvo="confirmar" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+          <circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        </div>
+        <p class="erro" role="alert"></p>
+        <button type="submit" class="entrar">Criar conta</button>
+        <p class="cadastro">Já tem conta? <a href="login-cliente.html">Entrar</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    // Carrossel automático suave
+    const slides = document.querySelectorAll('.painel-foto .slide');
+    let indiceAtual = 0;
+
+    if (slides.length > 1) {
+      setInterval(() => {
+        slides[indiceAtual].classList.remove('active');
+        indiceAtual = (indiceAtual + 1) % slides.length;
+        slides[indiceAtual].classList.add('active');
+      }, 4000); // 4000ms = 4 segundos por foto
+    }
+  </script>
+</body>
+</html>

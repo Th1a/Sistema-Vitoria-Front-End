@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | VC Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="login">
+
+    <!-- Lado esquerdo: foto com texto -->
+    <section class="painel-foto" aria-label="Apresentação">
+      <div class="chamada">
+        <h2>Seu studio, sua agenda, tudo em um só lugar.</h2>
+        <p>Entre para cuidar dos clientes, dos serviços e dos horários.</p>
+      </div>
+    </section>
+
+    <!-- Lado direito: formulário -->
+    <section class="painel-form">
+      <div class="barra">
+        <a href="index.html" aria-label="VC Studio, voltar ao site"><img class="logo" src="logo.svg" alt="VC Studio"></a>
+        <a class="voltar" href="index.html">Voltar ao site</a>
+      </div>
+
+      <form id="formLogin" class="form" novalidate>
+        <h1>Que bom ter você de volta!</h1>
+        <p class="sub">Entre na sua conta para acessar a agenda.</p>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <div class="senha-wrap">
+            <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
+            <button type="button" id="verSenha" class="olho" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="linha">
+          <label class="lembrar"><input type="checkbox" name="lembrar"> Lembrar de mim</label>
+          <a href="#">Esqueci a senha</a>
+        </div>
+
+        <button type="submit" class="entrar">Entrar</button>
+
+        <p class="cadastro">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    // Mostrar / ocultar a senha
+    var campo = document.getElementById('senha');
+    var olho = document.getElementById('verSenha');
+    olho.addEventListener('click', function () {
+      var mostrar = campo.type === 'password';
+      campo.type = mostrar ? 'text' : 'password';
+      olho.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+      olho.setAttribute('aria-pressed', String(mostrar));
+    });
+
+    // O envio do login ainda não faz nada: o fetch entra aqui
+    document.getElementById('formLogin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // TODO: fetch POST para o back-end com { email, senha }
+    });
+  </script>
+</body>
+</html>

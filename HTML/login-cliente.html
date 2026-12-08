@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | VC Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login-cliente.css">
+</head>
+<body>
+  <style>
+    /* Estilos específicos para a página de login do cliente */
+  </style>
+  <main class="login">
+    <section class="painel-foto" aria-label="Apresentação">
+      <div class="chamada"><h2>Seu horário, do seu jeito.</h2><p>Acompanhe seus atendimentos e cuide das suas unhas com a gente.</p></div>
+      <div class="carrossel-track">
+        <img class="slide active" src="images/foto-1.jpg" alt="Trabalho VC Studio 1">
+        <img class="slide" src="images/foto-2.jpg" alt="Trabalho VC Studio 2">
+        <img class="slide" src="images/foto-3.jpg" alt="Trabalho VC Studio 3">
+        <img class="slide" src="images/foto-4.jpg" alt="Trabalho VC Studio 4">
+      </div>
+    </section>
+
+    <section class="painel-form">
+      <div class="barra">
+        
+        <a class="voltar" href="index.html">Voltar</a>
+      </div>
+
+      <!-- data-auth diz ao auth.js que tipo de formulário é: login-cliente -->
+      <form class="form" data-auth="login-cliente">
+        
+        <h1>Que bom ter você de volta!</h1>
+        <p class="sub">Entre na sua conta para acompanhar seus horários.</p>
+        <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required></div><div class="campo"><label for="senha">Senha</label><div class="senha-wrap"><input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required><button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="linha"><label class="lembrar"><input type="checkbox" name="lembrar"> Lembrar de mim</label><a href="#">Esqueci a senha</a></div>
+        <p class="erro" role="alert"></p>
+        <button type="submit" class="entrar">Entrar</button>
+        <p class="cadastro">Ainda não tem conta? <a href="cadastro-cliente.html">Cadastre-se</a></p><p class="cadastro">É administrador? <a href="login-adm.html">Entre por aqui</a></p>
+      </form>
+    </section>
+  </main>
+  <script >
+     const slides = document.querySelectorAll('.painel-foto .slide');
+    let indiceAtual = 0;
+
+    if (slides.length > 1) {
+      setInterval(() => {
+        slides[indiceAtual].classList.remove('active');
+        indiceAtual = (indiceAtual + 1) % slides.length;
+        slides[indiceAtual].classList.add('active');
+      }, 4000); // 4000ms = 4 segundos por foto
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | VC Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Teladegerenciamento.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="#" class="marca">VC Studio</a>
+    <div class="adm-badge">
+      <span>ADM: <strong>Vitória Cardoso</strong></span>
+    </div>
+  </header>
+
+  <main class="painel-container">
+    <section class="calendario-card" aria-label="Calendário de Agendamentos">
+      <div class="calendario-header">
+        <h1 id="mesAnoTitulo">Dezembro 2026</h1>
+        <div class="nav-mes">
+          <button type="button" class="btn-nav" id="btnMesAnterior">&larr; Anterior</button>
+          <button type="button" class="btn-nav" id="btnMesProximo">Próximo &rarr;</button>
+        </div>
+      </div>
+
+      <div class="legenda">
+        <span><i class="dot ativo"></i> Terça a Sábado (Atendimento)</span>
+        <span><i class="dot feriado"></i> Feriado</span>
+        <span><i class="dot fechado"></i> Domingo e Segunda (Fechado)</span>
+      </div>
+
+      <div class="grid-semana">
+        <div class="fechado-label">Dom</div>
+        <div class="fechado-label">Seg</div>
+        <div>Ter</div>
+        <div>Qua</div>
+        <div>Qui</div>
+        <div>Sex</div>
+        <div>Sáb</div>
+      </div>
+
+      <div class="grid-dias" id="gridDias"></div>
+    </section>
+  </main>
+
+  <!-- JANELA 1: Agendamento do Dia -->
+  <div class="modal-overlay" id="modalDia" role="dialog" aria-modal="true" aria-labelledby="tituloModalDia">
+    <div class="modal-box">
+      <div class="modal-topo">
+        <h2 id="tituloModalDia">Dia X</h2>
+        <button type="button" class="btn-fechar" data-fechar="modalDia" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div class="modal-corpo">
+        <!-- Lista de horários já marcados no dia -->
+        <div class="lista-horarios" id="listaHorarios"></div>
+
+        <!-- Formulário com os selects e 3 botões -->
+        <form id="formAgendamentoDia" class="form-dia-grid">
+          <input type="hidden" id="agendamentoIdSelecionado">
+          <input type="hidden" id="dataSelecionadaISO">
+
+          <div class="campo-linha">
+            <label for="inputCliente">CLIENTE :</label>
+            <input 
+              type="text" 
+              id="inputCliente" 
+              list="listaClientes" 
+              placeholder="NOME OU TELEFONE DA CLIENTE" 
+              autocomplete="off" 
+              required
+            >
+            <datalist id="listaClientes"></datalist>
+          </div>
+
+          <div class="campo-linha">
+            <label for="selectHora">HORAS :</label>
+            <select id="selectHora" required>
+              <option value="" disabled selected>DE 08 AS 17</option>
+            </select>
+          </div>
+
+          <div class="campo-linha">
+            <label for="selectServico">SERVIÇO :</label>
+            <select id="selectServico" required>
+              <option value="" disabled selected>ESCOLHA O SERVIÇO</option>
+            </select>
+          </div>
+
+          <div class="acoes-grid modal-dia-acoes">
+            <button type="button" class="btn-acao btn-cancelar" id="btnApagarDia">APAGAR</button>
+            <button type="button" class="btn-acao btn-alterar" id="btnModificarDia">MODIFICAR</button>
+            <button type="submit" class="btn-acao btn-confirmar" id="btnConfirmarDia">CONFIRMAR</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- JANELA 2: Detalhes do Agendamento e 3 Botões -->
+  <div class="modal-overlay" id="modalDetalhes" role="dialog" aria-modal="true" aria-labelledby="tituloModalDetalhes">
+    <div class="modal-box">
+      <div class="modal-topo">
+        <h2 id="tituloModalDetalhes">Detalhes do Agendamento</h2>
+        <button type="button" class="btn-fechar" data-fechar="modalDetalhes" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-corpo">
+        <div class="detalhes-info" id="detalhesConteudo"></div>
+
+        <div class="form-alterar" id="formAlterar">
+          <div>
+            <label for="novoHorario">Novo Horário:</label>
+            <input type="time" id="novoHorario">
+          </div>
+          <div>
+            <label for="novoServico">Novo Serviço:</label>
+            <select id="novoServico"></select>
+          </div>
+          <button type="button" class="btn-acao btn-confirmar" id="btnSalvarAlteracao">Salvar Alteração</button>
+        </div>
+
+        <div class="acoes-grid">
+          <button type="button" class="btn-acao btn-cancelar" id="btnCancelarAgendamento">Cancelar</button>
+          <button type="button" class="btn-acao btn-alterar" id="btnToggleAlterar">Alterar horário ou serviço</button>
+          <button type="button" class="btn-acao btn-confirmar" id="btnConfirmarAgendamento">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apenas o ponto de entrada como módulo (ele importa os outros 3) -->
+  <script type="module" src="../JS/main.js"></script>
+</body>
+</html>

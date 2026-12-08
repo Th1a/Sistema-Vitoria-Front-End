@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VC Studio | Vitória Cardoso Nail Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="../images/favcon.svg"  >
+  <link rel="apple-touch-icon" href="../images/favcon.svg">
+  <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../CSS/PaginaPrincipal.css">
+  
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+ <header class="topo">
+    <a href="#inicio"><img class="logo" src="../images/logo.svg" alt="VC Studio, Vitória Cardoso Nail Designer"></a>
+    
+    <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="menuPrincipal" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Fotos em static/img: foto-1 (abertura), foto-5 e foto-6 (história); foto-2 a foto-4 (seção Trabalhos) -->
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>Unhas feitas com cuidado, do primeiro ao último detalhe.</h1>
+        <p>Alongamento, esmaltação em gel e nail art no VC Studio, com atendimento atencioso e horários pensados para a sua rotina.</p>
+        <div class="botoes">
+          <!-- TROCAR: link do WhatsApp (https://wa.me/55DDDNUMERO) e do Instagram -->
+          <a class="btn" href="https://api.whatsapp.com/message/X55MGX4XYWUHG1?autoload=1&app_absent=0&utm_source=ig">Chamar no WhatsApp</a>
+          <a class="btn sec" href="https://www.instagram.com/viitoria_nailssdesigner/">Ver o Instagram</a>
+        </div>
+      </div>
+      <figure class="arco"><img src="../images/foto-1-vit.JPG" alt="Vitória Cardoso segurando uma lixa de unhas" onerror="this.remove()"></figure>
+    </section>
+
+    <section id="servicos" class="bloco">
+      <div class="miolo">
+        <h2>Qual serviço combina com você?</h2>
+        <p class="lead">Escolha o ponto de partida. Formato, cor e acabamento a gente define juntas no atendimento.</p>
+        <div class="servicos">
+          <article>
+            <figure class="servico-foto"><img src="../images/alongamento.jpeg" alt="Unhas longas pretas com degradê de glitter" loading="lazy" onerror="this.remove()"></figure>
+            <h3>Alongamento</h3>
+            <p>Unhas mais longas e resistentes, no formato que combina com a sua mão e com a sua rotina.</p>
+          </article>
+          <article>
+            <figure class="servico-foto"><img src="../images/esmaltaria.jpeg" alt="Unhas quadradas em roxo brilhante" loading="lazy" onerror="this.remove()"></figure>
+            <h3>Esmaltação em gel</h3>
+            <p>Cor intensa e brilho que dura semanas, com cuidado para manter a unha saudável.</p>
+          </article>
+          <article>
+            <figure class="servico-foto"><img src="../images/nails art.jpeg" alt="Unhas amendoadas em tom leitoso com glitter prateado" loading="lazy" onerror="this.remove()"></figure>
+            <h3>Nail art</h3>
+            <p>Desenhos, pedrarias e detalhes feitos à mão para dar personalidade às suas unhas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <section id="trabalhos" class="bloco rosa-claro">
+      <div class="miolo">
+        <h2>Alguns dos nossos trabalhos</h2>
+        <div class="galeria">
+          <figure class="arco"><img src="../images/foto-1.jpg" alt="Unhas amendoadas em tom leitoso com glitter prateado" loading="lazy" onerror="this.remove()"></figure>
+          <figure class="arco"><img src="../images/foto-3.jpg" alt="Unhas quadradas em roxo brilhante" loading="lazy" onerror="this.remove()"></figure>
+          <figure class="arco"><img src="../images/foto-4.jpg" alt="Unhas longas pretas com degradê de glitter" loading="lazy" onerror="this.remove()"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia" class="bloco">
+      <div class="miolo">
+        <h2>Quem é a Vitória</h2>
+        <p class="lead destaque">Nail designer que transformou um sonho em profissão, uma cliente de cada vez.</p>
+        <p class="lead">Vitória Cardoso é a fundadora do VC Studio. Entre o primeiro curso e o próprio espaço, houve trabalho, pausa e muita persistência. Esta é a jornada dela, em três momentos.</p>
+
+        <div class="jornada">
+          <!-- COMEÇO: o broto cresce -->
+          <article class="etapa comeco">
+            <figure class="foto arco"><img src="../images/foto-2-vit.JPG" alt="Vitória Cardoso, nail designer, sentada e sorrindo" loading="lazy" onerror="this.remove()"></figure>
+            <div class="conteudo">
+              <svg class="ilu" viewBox="0 0 120 120" aria-hidden="true">
+                <path class="caule" d="M60 112C60 90 58 70 60 48"/>
+                <path class="folha f1" d="M60 70C40 68 30 56 28 44C46 44 58 54 60 70Z"/>
+                <path class="folha f2" d="M60 56C80 54 92 42 94 30C74 30 62 40 60 56Z"/>
+              </svg>
+              <h3>No começo: um sonho e uma pergunta</h3>
+              <p>Antes de ter o próprio espaço, Vitória fazia freelances, trabalhava como babá e já tinha contato com o mundo das unhas. Até que ouviu uma pergunta que mudou o rumo da sua história:</p>
+              <blockquote>“Vitória, por que você não faz um curso de Nail Designer?”</blockquote>
+              <p>Ela decidiu investir em si mesma.</p>
+            </div>
+          </article>
+
+          <!-- MEIO: o galho ganha botões -->
+          <article class="etapa meio">
+            <figure class="foto arco"><img src="../images/Gemini_Generated_Image_7nbydp7nbydp7nby.png" alt="Vitória Cardoso aplicando gel nas unhas" loading="lazy" onerror="this.remove()"></figure>
+            <div class="conteudo">
+              <svg class="ilu" viewBox="0 0 120 120" aria-hidden="true">
+                <path class="ramo" d="M8 96C34 90 52 70 74 62C90 56 102 40 110 24"/>
+                <circle class="botao b1" cx="40" cy="84" r="7"/>
+                <circle class="botao b2" cx="74" cy="62" r="9"/>
+                <circle class="botao b3" cx="108" cy="27" r="11"/>
+              </svg>
+              <h3>No meio: persistência</h3>
+              <p>A pandemia pausou os primeiros passos, mas não o objetivo. Depois do curso, Vitória atendia no salão da tia, muitas vezes até tarde, vendo em cada atendimento uma chance de crescer. Com horários limitados e contas a pagar, ela tomou uma decisão importante: abrir as portas do próprio espaço.</p>
+            </div>
+          </article>
+            
+          <!-- FIM: a flor abre -->
+          <article class="etapa hoje">
+            <figure class="foto arco"><img src="../images/foto-vit-arco.png" alt="Vitória Cardoso segurando uma lixa de unhas" loading="lazy" onerror="this.remove()"></figure>
+            <div class="conteudo">
+              <svg class="ilu" viewBox="0 0 120 120" aria-hidden="true">
+                <g transform="translate(60 62)">
+                  <g transform="rotate(0)"><ellipse class="p" cx="0" cy="-26" rx="15" ry="26" fill="#d95fae"/></g>
+                  <g transform="rotate(72)"><ellipse class="p" cx="0" cy="-26" rx="15" ry="26" fill="#f2a7d1"/></g>
+                  <g transform="rotate(144)"><ellipse class="p" cx="0" cy="-26" rx="15" ry="26" fill="#d95fae"/></g>
+                  <g transform="rotate(216)"><ellipse class="p" cx="0" cy="-26" rx="15" ry="26" fill="#f2a7d1"/></g>
+                  <g transform="rotate(288)"><ellipse class="p" cx="0" cy="-26" rx="15" ry="26" fill="#d95fae"/></g>
+                  <circle class="miolo-flor" r="8" fill="#fff" stroke="#b63f88" stroke-width="2"/>
+                </g>
+              </svg>
+              <h3>Hoje: o sonho virou realidade</h3>
+              <p>Sem grandes campanhas, as clientes chegaram pela qualidade do trabalho e pelo boca a boca: uma indicava a outra. Hoje, Vitória recebe clientes todos os dias, e a agenda cheia mostra cada esforço e cada passo dado até aqui.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="fecho">Porque, para ela, não se trata apenas de fazer unhas. Trata-se de construir sonhos, uma cliente de cada vez.</p>
+
+       
+      </div>
+    </section>
+
+    <section class="chamada">
+      <h2>Vamos marcar o seu horário?</h2>
+      <a class="btn" href="#contato">Falar com o studio</a>
+    </section>
+  </main>
+
+  <!-- TROCAR pelos dados reais -->
+  <footer id="contato">
+    <div>
+      <h2>VC Studio</h2>
+      <p>Vitória Cardoso, Nail Designer</p>
+    </div>
+    <div>
+      <p>WhatsApp: (00) 00000-0000</p>
+      <p>Instagram: @seu.instagram</p>
+    </div>
+    <small>© 2026 VC Studio. Todos os direitos reservados.</small>
+  </footer>
+
+  <script>
+    // Animação da jornada
+    var etapas = document.querySelectorAll('.etapa');
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.2 });
+      etapas.forEach(function (el) { obs.observe(el); });
+    } else {
+      etapas.forEach(function (el) { el.classList.add('visivel'); });
+    }
+
+    // Menu responsivo (Celular / Tablet)
+    var btnMenu = document.querySelector('.menu-toggle');
+    var navMenu = document.getElementById('menuPrincipal');
+    if (btnMenu && navMenu) {
+      btnMenu.addEventListener('click', function () {
+        var aberto = navMenu.classList.toggle('aberto');
+        btnMenu.classList.toggle('ativo', aberto);
+        btnMenu.setAttribute('aria-expanded', aberto);
+      });
+
+      navMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navMenu.classList.remove('aberto');
+          btnMenu.classList.remove('ativo');
+          btnMenu.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

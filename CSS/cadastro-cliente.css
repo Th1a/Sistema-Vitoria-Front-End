@@ -1,0 +1,188 @@
+/* ============================================================
+   cadastro-cliente.css  |  Cadastro do cliente
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; }
+:root {
+  --branco: #fff; --placa: #e6e5e9; --chapa: #a6a5ad; --grafite: #3d3c44;
+  --rosa: #b63f88; --rosa-escuro: #9c2f72; --rosa-claro: #f7e3ef; --erro: #b3261e;
+  --serif: "Bodoni Moda", Georgia, serif; --sans: "Jost", system-ui, sans-serif;
+}
+body { font: 400 1rem/1.6 var(--sans); color: var(--grafite); background: var(--branco); }
+a { color: var(--rosa); }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+/* ---- Layout: foto de um lado, formulário do outro ---- */
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---- Painel da foto (Carrossel em tela cheia com borda, sombra e degradê) ---- */
+.painel-foto {
+  position: relative;
+  margin: .75rem;
+  height: calc(100vh - 1.5rem);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  padding: 0;
+  background-color: var(--rosa-claro);
+  border: 2px solid rgba(182, 63, 136, 0.25);
+  box-shadow: 0 12px 32px rgba(156, 47, 114, 0.12);
+}
+
+.carrossel-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.painel-foto .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.painel-foto .slide.active {
+  opacity: 1;
+}
+
+/* Camada de degradê suave + filete interno por cima da foto */
+.painel-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: calc(1.5rem - 2px);
+  box-shadow: inset 0 0 0 1px rgba(247, 227, 239, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(247, 227, 239, 0.22) 0%,
+    rgba(61, 60, 68, 0) 45%,
+    rgba(61, 60, 68, 0.38) 100%
+  );
+}
+
+/* ---- Lado do formulário ---- */
+.painel-form { display: flex;
+   flex-direction: column; 
+   padding: 1.25rem clamp(1.25rem, 5vw, 4rem); }
+.barra { display: flex; 
+  align-items: center; 
+  justify-content: flex-end; 
+  gap: 1rem; }
+.logo { display: block; 
+  height: 3rem;
+   width: auto; }
+.voltar { padding: .5rem 1.1rem;
+   border-radius: 999px; 
+   background: var(--grafite); 
+   color: #fff; text-decoration: none;
+    font-size: .9rem; font-weight: 500; 
+    
+  }
+.voltar:hover { background: #000; }
+
+.form { width: 100%; 
+  max-width: 30rem; 
+  margin: auto; 
+  padding: 1.5rem 0; }
+.form h1 { font: 500 clamp(1.7rem, 3vw, 2.2rem)/1.15 var(--serif);
+  color: var(--rosa);
+   margin-bottom: .25rem; }
+.sub { color: #6b6a72; margin-bottom: 1.75rem; }
+
+/* ---- Campos ---- */
+.campo { margin-bottom: 1.1rem; }
+.campo label { display: block; 
+  font-size: .9rem; 
+  font-weight: 500;
+   margin-bottom: .35rem; 
+  }
+.campo input { width: 100%; 
+  padding: .8rem .95rem; 
+  border: 1px solid var(--chapa); 
+  border-radius: .6rem; 
+  font: inherit;
+   background: #fff; 
+  }
+.campo input:focus { outline: none; 
+  border-color: var(--rosa); 
+  box-shadow: 0 0 0 3px rgba(182,63,136,.18); 
+}
+.senha-wrap { position: relative; }
+.senha-wrap input { padding-right: 3rem; }
+.olho { position: absolute; right: .5rem; 
+  top: 50%; transform: translateY(-50%); 
+  width: 2.25rem; height: 2.25rem; 
+  border: 0; border-radius: .5rem;
+  background: transparent; 
+  cursor: pointer; 
+  display: grid; 
+  place-items: center;
+   color: #6b6a72;
+   }
+.olho:hover { background: var(--rosa-claro);
+   color: var(--rosa); }
+.olho[aria-pressed="true"] { color: var(--rosa); }
+
+.olho svg { 
+  width: 1.3rem; 
+  height: 1.3rem; 
+  fill: none; 
+  stroke: currentColor; 
+  stroke-width: 1.8; 
+  stroke-linecap: round; 
+  stroke-linejoin: round;
+ }
+
+/* ---- Botão, erro e links de baixo ---- */
+.erro { min-height: 1.4rem; 
+  margin-bottom: .5rem; 
+  color: var(--erro); 
+  font-size: .9rem; 
+  font-weight: 500; 
+}
+.entrar { 
+width: 100%; 
+padding: .9rem; 
+border: 2px solid var(--rosa); 
+border-radius: .6rem; 
+background: var(--rosa); 
+color: #fff; 
+font: 500 1rem var(--sans); 
+cursor: pointer; }
+.entrar:hover 
+{ background: var(--rosa-escuro); 
+border-color: var(--rosa-escuro); 
+}
+.cadastro { text-align: center;
+   margin-top: 1rem;
+    font-size: .9rem; 
+    color: #6b6a72; 
+  }
+
+/* ---- Só nas telas de cadastro: dois campos lado a lado ---- */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+
+/* ---- Celular ---- */
+@media (max-width: 52rem) {
+  .login { grid-template-columns: 1fr; }
+  .painel-foto {
+    height: 18rem;
+    min-height: 18rem;
+    order: -1;
+    margin: .5rem;
+  }
+  .form { margin: 1rem auto; }
+}
+@media (max-width: 30rem) { .duas { grid-template-columns: 1fr; } }
