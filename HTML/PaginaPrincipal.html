@@ -35,19 +35,28 @@
 
   <main>
     <!-- Fotos em static/img: foto-1 (abertura), foto-5 e foto-6 (história); foto-2 a foto-4 (seção Trabalhos) -->
-    <section id="inicio" class="hero">
-      <div class="hero-texto">
-        <h1>Unhas feitas com cuidado, do primeiro ao último detalhe.</h1>
-        <p>Alongamento, esmaltação em gel e nail art no VC Studio, com atendimento atencioso e horários pensados para a sua rotina.</p>
-        <div class="botoes">
-          <!-- TROCAR: link do WhatsApp (https://wa.me/55DDDNUMERO) e do Instagram -->
-          <a class="btn" href="https://api.whatsapp.com/message/X55MGX4XYWUHG1?autoload=1&app_absent=0&utm_source=ig">Chamar no WhatsApp</a>
-          <a class="btn sec" href="https://www.instagram.com/viitoria_nailssdesigner/">Ver o Instagram</a>
-        </div>
-      </div>
-      <figure class="arco"><img src="../images/foto-1-vit.JPG" alt="Vitória Cardoso segurando uma lixa de unhas" onerror="this.remove()"></figure>
-    </section>
+    <section class="portfolio-carrossel">
+  <button class="seta seta-esq" id="btnPrev" aria-label="Trabalho anterior">&#8592;</button>
 
+  <div class="carrossel-viewport">
+    <div class="carrossel-track" id="carrosselTrack">
+      <div class="carrossel-item">
+        <img src="../images/trabalho1.jpg" alt="Trabalho 1 - VC Studio">
+      </div>
+      <div class="carrossel-item">
+        <img src="../images/trabalho2.jpg" alt="Trabalho 2 - VC Studio">
+      </div>
+      <div class="carrossel-item">
+        <img src="../images/trabalho3.jpg" alt="Trabalho 3 - VC Studio">
+      </div>
+      <div class="carrossel-item">
+        <img src="../images/trabalho4.jpg" alt="Trabalho 4 - VC Studio">
+      </div>
+    </div>
+  </div>
+
+  <button class="seta seta-dir" id="btnNext" aria-label="Próximo trabalho">&#8594;</button>
+</section>
     <section id="servicos" class="bloco">
       <div class="miolo">
         <h2>Qual serviço combina com você?</h2>
